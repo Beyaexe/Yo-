@@ -1,0 +1,31 @@
+img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#sun{
+  position: absolute;
+  top: -6vw;
+  right: -15vw;
+  width: 40vw;
+}
+
+#cloud{
+  position: absolute;
+  top: 14vw;
+  right: -27vw;
+  width: 60vw;
+}
+#cloud2{
+  position: absolute;
+  top: 0vw;
+  left: 0vw;
+  width: 48vw;
+}
+#nezuko{
+  position: absolute;
+  top: 42vh;
+  right: 2vw;
+  width: 17vw;
+}

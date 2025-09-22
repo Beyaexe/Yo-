@@ -1,0 +1,35 @@
+.petals-container {
+  position: absolute; 
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1; 
+}
+
+.petal {
+  position: absolute;
+  top: -10vh; /* começa fora da tela acima */
+  will-change: transform, opacity;
+  transform: translateY(0) rotate(var(--rot, 0deg));
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-duration: var(--duration, 6s);
+  display: block;
+  pointer-events: none;
+}
+
+.petal {
+  height: auto;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh) translateX(var(--drift, 0vw)) rotate(calc(var(--rot, 0deg) + 360deg));
+    opacity: 0.9;
+  }
+}

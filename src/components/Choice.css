@@ -1,0 +1,19 @@
+@font-face {
+    font-family: 'Noto Serif'; src: url('../assets/font/Noto\ Serif.ttf')
+}
+
+
+.choice {
+    cursor: pointer;
+    background-color: #f77c97;
+    color: white;
+    font-size: 1.7em;
+    text-align: center;
+    width: 100%;
+    touch-action: manipulation; 
+    box-shadow: 8px 8px 5px lightblue;
+    font-family: Noto Serif;
+    border-radius: 0 !important;
+    font-weight: normal !important;
+    /* border: solid #e64f6f 2px; */
+}
