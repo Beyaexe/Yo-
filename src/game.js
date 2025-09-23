@@ -58,11 +58,38 @@ export const hiragana = {
 };
 
 export function sortHiragana(hiraganaObj){
-    const caracteres = Object.entries(hiraganaObj).filter(([k]) => !hiraganaObj[k].checked);
-    const randomIndex = Math.floor(Math.random() * caracteres.length);
-    const [key] = caracteres[randomIndex];
+  const [currentSelected] = Object.entries(hiraganaObj).find(([k, v]) => v.selected) || [];
 
-    return key;
+  const caracteres = Object.entries(hiraganaObj).filter(([k, v]) => !v.checked);
+  const randomIndex = Math.floor(Math.random() * caracteres.length);
+  const [newKey] = caracteres[randomIndex];
+
+
+  return {
+  ...hiraganaObj,
+  ...(currentSelected && {  // só se existir
+    [currentSelected]: {
+      ...hiraganaObj[currentSelected],
+      selected: false
+    }
+  }),
+  [newKey]: {
+    ...hiraganaObj[newKey],
+    selected: true
+  }
+};
+  
 }
 
+export function sortChoices(hiraganaObj){
+  const [currentKey] = Object.entries(hiraganaObj).find(([k, v]) => v.selected);
 
+  const others = Object.entries(hiraganaObj)
+    .filter(([k, v]) => !v.selected)
+    .sort(() => Math.random() - 0.5) 
+    .slice(0, 3)
+    .map(([k]) => k);
+
+  const choices = [currentKey, ...others].sort(() => Math.random() - 0.5);
+  return choices;
+}
