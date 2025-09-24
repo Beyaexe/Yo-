@@ -1,15 +1,11 @@
 import "./Hiragana.css";
-import { hiragana, sortHiragana } from "../game";
-import { useState } from "react";
 
-
-const Hiragana = () => {
-
-    const [selectedHiragana, setSelectedHiragana] = useState(sortHiragana(hiragana))
-
+const Hiragana = ({ hiraganaState }) => {
     return(
         <>
-        <div id="selectedHiragana">{selectedHiragana}</div>
+        <div id="selectedHiragana">
+            {Object.keys(hiraganaState).find(k => hiraganaState[k].selected)}
+            </div>
         </>
     )
 }

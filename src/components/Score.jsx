@@ -1,9 +1,9 @@
 import "./Score.css";
 
-const Score = () => {
+const Score = ({score}) => {
 
     return(
-        <div id="score">0/46</div>
+        <div id="score">{score}/46</div>
     )
 }
 

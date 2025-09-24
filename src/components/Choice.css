@@ -17,3 +17,14 @@
     font-weight: normal !important;
     /* border: solid #e64f6f 2px; */
 }
+
+
+.col-6.col-md-3 {
+  pointer-events: none; /* coluna ignora cliques */
+}
+
+.col-6.col-md-3 .choice {
+  pointer-events: auto; /* apenas o botão reage */
+}
+
+

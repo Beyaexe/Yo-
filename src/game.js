@@ -1,61 +1,62 @@
 export const hiragana = {
-  "あ": { checked: false, pronunciation: "A" },
-  "い": { checked: false, pronunciation: "I" },
-  "う": { checked: false, pronunciation: "U" },
-  "え": { checked: false, pronunciation: "E" },
-  "お": { checked: false, pronunciation: "O" },
+  "あ": { checked: false, pronunciation: "A", selected: false },
+  "い": { checked: false, pronunciation: "I", selected: false },
+  "う": { checked: false, pronunciation: "U", selected: false },
+  "え": { checked: false, pronunciation: "E", selected: false },
+  "お": { checked: false, pronunciation: "O", selected: false },
 
-  "か": { checked: false, pronunciation: "KA" },
-  "き": { checked: false, pronunciation: "KI" },
-  "く": { checked: false, pronunciation: "KU" },
-  "け": { checked: false, pronunciation: "KE" },
-  "こ": { checked: false, pronunciation: "KO" },
+  "か": { checked: false, pronunciation: "KA", selected: false },
+  "き": { checked: false, pronunciation: "KI", selected: false },
+  "く": { checked: false, pronunciation: "KU", selected: false },
+  "け": { checked: false, pronunciation: "KE", selected: false },
+  "こ": { checked: false, pronunciation: "KO", selected: false },
 
-  "さ": { checked: false, pronunciation: "SA" },
-  "し": { checked: false, pronunciation: "SHI" },
-  "す": { checked: false, pronunciation: "SU" },
-  "せ": { checked: false, pronunciation: "SE" },
-  "そ": { checked: false, pronunciation: "SO" },
+  "さ": { checked: false, pronunciation: "SA", selected: false },
+  "し": { checked: false, pronunciation: "SHI", selected: false },
+  "す": { checked: false, pronunciation: "SU", selected: false },
+  "せ": { checked: false, pronunciation: "SE", selected: false },
+  "そ": { checked: false, pronunciation: "SO", selected: false },
 
-  "た": { checked: false, pronunciation: "TA" },
-  "ち": { checked: false, pronunciation: "CHI" },
-  "つ": { checked: false, pronunciation: "TSU" },
-  "て": { checked: false, pronunciation: "TE" },
-  "と": { checked: false, pronunciation: "TO" },
+  "た": { checked: false, pronunciation: "TA", selected: false },
+  "ち": { checked: false, pronunciation: "CHI", selected: false },
+  "つ": { checked: false, pronunciation: "TSU", selected: false },
+  "て": { checked: false, pronunciation: "TE", selected: false },
+  "と": { checked: false, pronunciation: "TO", selected: false },
 
-  "な": { checked: false, pronunciation: "NA" },
-  "に": { checked: false, pronunciation: "NI" },
-  "ぬ": { checked: false, pronunciation: "NU" },
-  "ね": { checked: false, pronunciation: "NE" },
-  "の": { checked: false, pronunciation: "NO" },
+  "な": { checked: false, pronunciation: "NA", selected: false },
+  "に": { checked: false, pronunciation: "NI", selected: false },
+  "ぬ": { checked: false, pronunciation: "NU", selected: false },
+  "ね": { checked: false, pronunciation: "NE", selected: false },
+  "の": { checked: false, pronunciation: "NO", selected: false },
 
-  "は": { checked: false, pronunciation: "HA" },
-  "ひ": { checked: false, pronunciation: "HI" },
-  "ふ": { checked: false, pronunciation: "FU" },
-  "へ": { checked: false, pronunciation: "HE" },
-  "ほ": { checked: false, pronunciation: "HO" },
+  "は": { checked: false, pronunciation: "HA", selected: false },
+  "ひ": { checked: false, pronunciation: "HI", selected: false },
+  "ふ": { checked: false, pronunciation: "FU", selected: false },
+  "へ": { checked: false, pronunciation: "HE", selected: false },
+  "ほ": { checked: false, pronunciation: "HO", selected: false },
 
-  "ま": { checked: false, pronunciation: "MA" },
-  "み": { checked: false, pronunciation: "MI" },
-  "む": { checked: false, pronunciation: "MU" },
-  "め": { checked: false, pronunciation: "ME" },
-  "も": { checked: false, pronunciation: "MO" },
+  "ま": { checked: false, pronunciation: "MA", selected: false },
+  "み": { checked: false, pronunciation: "MI", selected: false },
+  "む": { checked: false, pronunciation: "MU", selected: false },
+  "め": { checked: false, pronunciation: "ME", selected: false },
+  "も": { checked: false, pronunciation: "MO", selected: false },
 
-  "や": { checked: false, pronunciation: "YA" },
-  "ゆ": { checked: false, pronunciation: "YU" },
-  "よ": { checked: false, pronunciation: "YO" },
+  "や": { checked: false, pronunciation: "YA", selected: false },
+  "ゆ": { checked: false, pronunciation: "YU", selected: false },
+  "よ": { checked: false, pronunciation: "YO", selected: false },
 
-  "ら": { checked: false, pronunciation: "RA" },
-  "り": { checked: false, pronunciation: "RI" },
-  "る": { checked: false, pronunciation: "RU" },
-  "れ": { checked: false, pronunciation: "RE" },
-  "ろ": { checked: false, pronunciation: "RO" },
+  "ら": { checked: false, pronunciation: "RA", selected: false },
+  "り": { checked: false, pronunciation: "RI", selected: false },
+  "る": { checked: false, pronunciation: "RU", selected: false },
+  "れ": { checked: false, pronunciation: "RE", selected: false },
+  "ろ": { checked: false, pronunciation: "RO", selected: false },
 
-  "わ": { checked: false, pronunciation: "WA" },
-  "を": { checked: false, pronunciation: "WO" },
+  "わ": { checked: false, pronunciation: "WA", selected: false },
+  "を": { checked: false, pronunciation: "WO", selected: false },
 
-  "ん": { checked: false, pronunciation: "N" }
+  "ん": { checked: false, pronunciation: "N", selected: false }
 };
+
 
 export function sortHiragana(hiraganaObj){
   const [currentSelected] = Object.entries(hiraganaObj).find(([k, v]) => v.selected) || [];
@@ -82,14 +83,41 @@ export function sortHiragana(hiraganaObj){
 }
 
 export function sortChoices(hiraganaObj){
-  const [currentKey] = Object.entries(hiraganaObj).find(([k, v]) => v.selected);
+  const currentPronunciation = Object.entries(hiraganaObj)
+  .find(([k, v]) => v.selected)[1].pronunciation;
 
-  const others = Object.entries(hiraganaObj)
-    .filter(([k, v]) => !v.selected)
-    .sort(() => Math.random() - 0.5) 
-    .slice(0, 3)
-    .map(([k]) => k);
+const others = Object.entries(hiraganaObj)
+  .filter(([k, v]) => !v.selected)
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 3)
+  .map(([k, v]) => v.pronunciation);
 
-  const choices = [currentKey, ...others].sort(() => Math.random() - 0.5);
-  return choices;
+const choices = [currentPronunciation, ...others].sort(() => Math.random() - 0.5);
+return choices;
+
 }
+
+export function selectChoice(choose, hiraganaState, setHiraganaState, setScore) {
+
+  const [currentKey, currentValue] = Object.entries(hiraganaState).find(([k, v]) => v.selected);
+
+  if(choose === currentValue.pronunciation){
+
+    setScore(prevScore => prevScore + 1)
+    const newState = {
+      ...hiraganaState,
+      [currentKey]: {
+        ...hiraganaState[currentKey],
+        checked: true
+      }
+    };
+
+    const updatedState = sortHiragana(newState);
+    setHiraganaState(updatedState);
+  }
+  else{
+    //reset game aqui
+  }
+
+}
+

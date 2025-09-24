@@ -1,16 +1,16 @@
 import Choice from './Choice';
-import { hiragana, sortChoices } from '../game';
+import {sortChoices } from '../game';
 
-const Choices = ({ hiragana, onChoiceClick }) => {
+const Choices = ({ hiraganaState, onChoiceClick }) => {
 
-  const choices = sortChoices(hiragana)
+  const choices = sortChoices(hiraganaState)
+
   return (
     <div className="container-fluid d-flex flex-column align-items-center justify-content-center text-center">
         <div className="row w-100 justify-content-center g-4">
-        <Choice text="KU" onClick={onChoiceClick} />
-        <Choice text="KI" onClick={onChoiceClick} />
-        <Choice text="KE" onClick={onChoiceClick} />
-        <Choice text="KA" onClick={onChoiceClick} />
+        {choices.map((text) =>(
+          <Choice key={text} text={text} onClick={onChoiceClick}/>
+        ))}
         </div>
     </div>
    
