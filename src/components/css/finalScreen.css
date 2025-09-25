@@ -1,0 +1,24 @@
+.score, .finalScore {
+  line-height: 1; /* ajusta a altura da linha */
+  vertical-align: middle; /* centraliza verticalmente em relação ao outro */
+}
+.score{
+    font-size: 1.1em;
+}
+.finalScore{
+    font-weight: bolder;
+    color: #f77c97;
+}
+
+.restartBtn{
+  cursor: pointer;
+  width: 80%;
+  background-color: #f77c97;
+  color: white;
+  font-size: 1.1em;
+  touch-action: manipulation; 
+  border: none !important;
+  box-shadow: 8px 8px 5px lightblue;
+  font-family: Noto Serif;
+  margin-top: 5%;
+}

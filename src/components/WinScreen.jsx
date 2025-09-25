@@ -1,0 +1,21 @@
+import "../components/css/finalScreen.css"
+import Nezuko from "./Nezuko";
+import NezukoWin from "../assets/img/nezukoWin.png";
+import Score from "./Score";
+
+function WinScreen ({ onRestart, score }){
+    
+    return(
+    <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
+        <Nezuko nezuko={NezukoWin} className="nezukoWin"/>
+        <div className="d-flex align-items-center gap-2"> 
+            <strong className="score">Score:</strong> 
+            <span className="finalScore"><Score score={score}/></span> 
+        </div>
+
+        <button className="restartBtn" onClick={onRestart}>Estamos orgulhosos de você! Incendeie o seu coração novamente!</button>
+    </div>
+    )
+}
+
+export default WinScreen;

@@ -97,13 +97,26 @@ return choices;
 
 }
 
-export function selectChoice(choose, hiraganaState, setHiraganaState, setScore) {
 
-  const [currentKey, currentValue] = Object.entries(hiraganaState).find(([k, v]) => v.selected);
 
-  if(choose === currentValue.pronunciation){
+export function selectChoice(
+  choose,
+  hiraganaState,
+  setHiraganaState,
+  setScore,
+  setNezuko,
+  NezukoHappy,
+  NezukoSad
+) {
+  const [currentKey, currentValue] = Object.entries(hiraganaState).find(
+    ([k, v]) => v.selected
+  );
 
-    setScore(prevScore => prevScore + 1)
+  const acertou = choose === currentValue.pronunciation;
+
+  if (acertou) {
+    setScore(prevScore => prevScore + 1);
+
     const newState = {
       ...hiraganaState,
       [currentKey]: {
@@ -111,13 +124,34 @@ export function selectChoice(choose, hiraganaState, setHiraganaState, setScore) 
         checked: true
       }
     };
+    setHiraganaState(sortHiragana(newState));
 
-    const updatedState = sortHiragana(newState);
-    setHiraganaState(updatedState);
+    setNezuko(NezukoHappy);
+  } else {
+    resetGame(setScore, setHiraganaState);
+    setNezuko(NezukoSad);
   }
-  else{
-    //reset game aqui
-  }
+}
 
+
+
+export function resetGame(setScore, setHiraganaState){
+
+  setScore(0)
+
+  const resetedHiragana = Object.fromEntries(
+    Object.entries(hiragana).map(([k, v]) => [
+      k,
+      {
+        ...v,
+        checked: false,
+        selected: false
+      }
+    ])
+  )
+
+  const newHiragana = sortHiragana(resetedHiragana)
+
+  setHiraganaState(newHiragana)
 }
 

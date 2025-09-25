@@ -1,10 +1,10 @@
-import "./Choice.css";
+import "./css/Choice.css";
 
 const Choice = ({ text, onClick }) => {
   
   return (
     <div className="col-6 col-md-3">
-      <div className="choice" onClick={() => onClick(text)}>
+      <div className="choice" onClick={() => onClick(text)} data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="300">
         {text}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import "./Score.css";
+import "./css/Score.css";
 
 const Score = ({score}) => {
 

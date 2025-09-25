@@ -1,0 +1,16 @@
+.nezukoDefault{
+  position: absolute;
+  top: 42vh;
+  right: 2vw;
+  width: 17vw;
+}
+
+.nezukoWin{
+  width: 38%;
+  margin-bottom: 5%;
+}
+
+.nezukoGameOver{
+  width: 58%;
+  margin-bottom: 5%;
+}

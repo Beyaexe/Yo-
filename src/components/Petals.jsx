@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import petal1 from "../assets/img/petal.png";
 import petal2 from "../assets/img/petal2.png";
 import petal3 from "../assets/img/petal3.png";
-import "./Petals.css";
+import "./css/Petals.css";
 
 const images = [petal1, petal2, petal3];
 
