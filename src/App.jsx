@@ -9,6 +9,8 @@ import Choices from "./components/Choices";
 import Score from "./components/Score";
 import { hiragana, sortHiragana, selectChoice, resetGame } from "./game";
 import music from "./sounds/music.mp3"
+import gameOverMusic from "./sounds/gameOverMusic.mp3"
+import winMusic from "./sounds/win.mp3"
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import WinScreen from './components/WinScreen';
 import GameOverScreen from './components/GameOverScreen';
@@ -20,24 +22,26 @@ function App() {
 
 const [hiraganaState, setHiraganaState] = useState(sortHiragana(hiragana)); //Objeto do hiragana
 const [score, setScore] = useState(0) //Score
-const [musicAllowed, setMusicAllowed] = useState(false); //Música
 const [nezuko, setNezuko] = useState (NezukoHappy)
+const [musicAllowed, setMusicAllowed] = useState(false);
+const currentMusic = score === 1 ? gameOverMusic : score === Object.keys(hiraganaState).length ? winMusic : music;
 
-  useEffect(() => {
-    AOS.init({ duration: 750, once: true });
+useEffect(() => {
+  AOS.init({ duration: 750, once: true }); //Animação AOS
+}, []);
 
+  useEffect(() => { //Esse é pra musicar startar ao clique só
     const handleClick = () => setMusicAllowed(true);
     document.addEventListener("click", handleClick, { once: true });
 
     return () => document.removeEventListener("click", handleClick);
   }, []);
-  useBackgroundMusic(music, musicAllowed);
+  useBackgroundMusic(currentMusic, musicAllowed);
 
   
     return (
       <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
-        {/* Object.keys(hiraganaState).length */}
         {score === Object.keys(hiraganaState).length ? (
           <WinScreen onRestart={() => resetGame(setScore, setHiraganaState)} score={score}/> // ganhou o game?
         ) : score === 1 ? (
