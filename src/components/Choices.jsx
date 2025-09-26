@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import Choice from './Choice';
-import { sortChoices } from '../game';
+import { sortChoices } from '../gameHiragana';
 
 const Choices = ({ hiraganaState, onChoiceClick }) => {
   const [currentChoices, setCurrentChoices] = useState(sortChoices(hiraganaState));
   const currentKey = Object.keys(hiraganaState).find(k => hiraganaState[k].selected);
+
 
   useEffect(() => {
     setCurrentChoices(sortChoices(hiraganaState));

@@ -1,5 +1,6 @@
 import "./css/Choice.css";
 
+
 const Choice = ({ text, onClick }) => {
   
   return (

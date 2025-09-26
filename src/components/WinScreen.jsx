@@ -3,8 +3,8 @@ import Nezuko from "./Nezuko";
 import NezukoWin from "../assets/img/nezukoWin.png";
 import Score from "./Score";
 
-function WinScreen ({ onRestart, score }){
-    
+function WinScreen ({ onRestart, score, recordTime}){
+    console.log(recordTime)
     return(
     <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <Nezuko nezuko={NezukoWin} className="nezukoWin"/>
@@ -12,7 +12,7 @@ function WinScreen ({ onRestart, score }){
             <strong className="score">Score:</strong> 
             <span className="finalScore"><Score score={score}/></span> 
         </div>
-
+        <div className="timer">Tempo recorde: <span>{recordTime}s</span></div>
         <button className="restartBtn" onClick={onRestart}>Estamos orgulhosos de você! Incendeie o seu coração novamente!</button>
     </div>
     )

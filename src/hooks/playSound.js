@@ -6,15 +6,19 @@ import sound5 from "../sounds/24-35.mp3";
 import sound6 from "../sounds/36-45.mp3";
 import fail from "../sounds/fail.mp3";
 
-export const sounds = {
-  '1-5': sound1,
-  '6-10': sound2,
-  '11-22': sound3,
-  '23': sound4,
-  '24-35': sound5,
-  '36-45': sound6,
-  'fail' : fail
+const preloadedSounds = {
+  '1-5': new Audio(sound1),
+  '6-10': new Audio(sound2),
+  '11-22': new Audio(sound3),
+  '23': new Audio(sound4),
+  '24-35': new Audio(sound5),
+  '36-45': new Audio(sound6),
+  'fail': new Audio(fail)
 };
+
+Object.values(preloadedSounds).forEach(audio => audio.load());
+
+export const sounds = preloadedSounds;
 
 export function getSoundForScore(score) {
   if (score >= 1 && score <= 5) return sounds['1-5'];
@@ -26,7 +30,10 @@ export function getSoundForScore(score) {
 }
 
 export function playSound(src) {
-  const audio = new Audio(src);
-  audio.play();
+  if (!src) return;
+  const audio = typeof src === "string" ? new Audio(src) : src; 
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    // evita erro caso autoplay bloqueado
+  });
 }
-

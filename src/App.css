@@ -13,11 +13,11 @@ html, body {
 }
 
 body{
-    background-image: url(background.png);
+    /* background-image: url(background.png);
     background-size: cover;
     background-position: bottom;
     background-repeat: no-repeat;
-    background-color: #e3e1d0;
+    background-color: #e3e1d0; */
     position: relative;
     padding-top: 2% !important;
 }
@@ -25,4 +25,60 @@ body{
 .row{
   margin: 0 !important;
   padding: 0 !important;
+}
+
+.timer{
+  font-size: 1.1em;
+  font-weight: bolder;
+}
+.timer span{
+  color: #f77c97;
+  font-weight: bolder;
+}
+
+
+@keyframes zoomFade {
+  0% {
+    transform: rotate(-30deg) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    transform: rotate(-30deg) scale(1.2);
+    opacity: 1;
+  }
+  40% {
+    transform: rotate(-30deg) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: rotate(-30deg) scale(1.2);
+    opacity: 1;
+  }
+  80% {
+    transform: rotate(-30deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-30deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.hit-message {
+  position: absolute;
+  top: 18%;
+  width: 40%;
+  left: 4%;
+  line-height: 1em;
+  transform: rotate(-30deg);
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 1;
+  pointer-events: none;
+  overflow-wrap: break-word;
+  
+}
+
+.hit-message.show {
+  animation: zoomFade 2s ease forwards;
 }

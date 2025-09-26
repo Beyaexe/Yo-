@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 export function useBackgroundMusic(src, enabled = true) {
+  
   const audioRef = useRef(null);
 
   useEffect(() => {

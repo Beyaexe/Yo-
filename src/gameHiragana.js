@@ -60,28 +60,32 @@ export const hiragana = {
 };
 
 
-export function sortHiragana(hiraganaObj){
+
+export function sortHiragana(hiraganaObj) {
   const [currentSelected] = Object.entries(hiraganaObj).find(([k, v]) => v.selected) || [];
 
   const caracteres = Object.entries(hiraganaObj).filter(([k, v]) => !v.checked);
-  const randomIndex = Math.floor(Math.random() * caracteres.length);
-  const [newKey] = caracteres[randomIndex];
 
+  const randomIndex = Math.floor(Math.random() * caracteres.length);
+  const randomEntry = caracteres[randomIndex];
+
+  if (!randomEntry) return hiraganaObj;
+
+  const [newKey] = randomEntry;
 
   return {
-  ...hiraganaObj,
-  ...(currentSelected && {  // só se existir
-    [currentSelected]: {
-      ...hiraganaObj[currentSelected],
-      selected: false
+    ...hiraganaObj,
+    ...(currentSelected && { // desmarca o anterior, se existir
+      [currentSelected]: {
+        ...hiraganaObj[currentSelected],
+        selected: false
+      }
+    }),
+    [newKey]: { // marca o novo
+      ...hiraganaObj[newKey],
+      selected: true
     }
-  }),
-  [newKey]: {
-    ...hiraganaObj[newKey],
-    selected: true
-  }
-};
-  
+  };
 }
 
 export function sortChoices(hiraganaObj){
