@@ -44,7 +44,7 @@ useEffect(() => {
     return (
       <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
-        {score === Object.keys(hiraganaState).length ? (
+        {score === 5/*Object.keys(hiraganaState).length*/ ? (
           <WinScreen onRestart={() => resetGame(setScore, setHiraganaState)} score={score}/> // ganhou o game?
         ) : score === 149 ? (
           <GameOverScreen onRestart={() => resetGame(setScore, setHiraganaState)} score={score}/> // perdeu o game?
