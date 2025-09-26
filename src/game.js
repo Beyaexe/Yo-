@@ -1,3 +1,5 @@
+import { sounds, playSound, getSoundForScore } from "./hooks/playSound";
+
 export const hiragana = {
   "あ": { checked: false, pronunciation: "A", selected: false },
   "い": { checked: false, pronunciation: "I", selected: false },
@@ -106,16 +108,18 @@ export function selectChoice(
   setScore,
   setNezuko,
   NezukoHappy,
-  NezukoSad
+  NezukoSad,
 ) {
-  const [currentKey, currentValue] = Object.entries(hiraganaState).find(
-    ([k, v]) => v.selected
-  );
+  const [currentKey, currentValue] = Object.entries(hiraganaState).find(([k, v]) => v.selected);
 
   const acertou = choose === currentValue.pronunciation;
 
   if (acertou) {
-    setScore(prevScore => prevScore + 1);
+    setScore(prevScore => {
+      const newScore = prevScore + 1;
+      playSound(getSoundForScore(newScore));
+      return newScore;
+    });
 
     const newState = {
       ...hiraganaState,
@@ -125,13 +129,14 @@ export function selectChoice(
       }
     };
     setHiraganaState(sortHiragana(newState));
-
     setNezuko(NezukoHappy);
   } else {
+    playSound(sounds.fail);
     resetGame(setScore, setHiraganaState);
     setNezuko(NezukoSad);
   }
 }
+
 
 
 
@@ -154,4 +159,5 @@ export function resetGame(setScore, setHiraganaState){
 
   setHiraganaState(newHiragana)
 }
+
 

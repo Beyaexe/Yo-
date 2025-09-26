@@ -18,13 +18,14 @@ import Nezuko from './components/Nezuko';
 import NezukoHappy from './assets/img/nezukoHappy.png';
 import NezukoSad from './assets/img/nezukoApprehensive.png';
 
+
 function App() {
 
 const [hiraganaState, setHiraganaState] = useState(sortHiragana(hiragana)); //Objeto do hiragana
 const [score, setScore] = useState(0) //Score
 const [nezuko, setNezuko] = useState (NezukoHappy)
 const [musicAllowed, setMusicAllowed] = useState(false);
-const currentMusic = score === 1 ? gameOverMusic : score === Object.keys(hiraganaState).length ? winMusic : music;
+const currentMusic = score === 149 ? gameOverMusic : score === Object.keys(hiraganaState).length ? winMusic : music;
 
 useEffect(() => {
   AOS.init({ duration: 750, once: true }); //Animação AOS
@@ -39,12 +40,13 @@ useEffect(() => {
   useBackgroundMusic(currentMusic, musicAllowed);
 
   
+  
     return (
       <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
         {score === Object.keys(hiraganaState).length ? (
           <WinScreen onRestart={() => resetGame(setScore, setHiraganaState)} score={score}/> // ganhou o game?
-        ) : score === 1 ? (
+        ) : score === 149 ? (
           <GameOverScreen onRestart={() => resetGame(setScore, setHiraganaState)} score={score}/> // perdeu o game?
         ) : (
           <>
