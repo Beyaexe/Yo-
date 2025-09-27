@@ -1,22 +1,22 @@
-import "../components/css/HiraganaPage.css"
+import "@/components/css/HiraganaPageCss/HiraganaPage.css"
 import { useEffect, useState } from "react";
-import Petals from "../components/Petals"
-import BackgroundElements from "../components/BackgroundElements";
-import Hiragana from "../components/Hiragana";
-import Choices from "../components/Choices";
-import Score from "../components/Score";
-import Timer from '../components/Timer';
+import Petals from "../components/HiraganaPage/Petals"
+import BackgroundElements from "../components/HiraganaPage/BackgroundElements";
+import Hiragana from "../components/HiraganaPage/Hiragana";
+import Choices from "../components/HiraganaPage/Choices";
+import Score from "../components/HiraganaPage/Score";
+import Timer from '../components/HiraganaPage/Timer';
 import { hiragana, sortHiragana, selectChoice, resetGame } from "../gameHiragana";
 import music from "../sounds/music.mp3"
 import gameOverMusic from "../sounds/gameOverMusic.mp3"
 import winMusic from "../sounds/win.mp3"
 import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
-import WinScreen from '../components/WinScreen';
-import GameOverScreen from '../components/GameOverScreen';
-import Nezuko from '../components/Nezuko';
+import WinScreen from '../components/HiraganaPage/WinScreen';
+import GameOverScreen from '../components/HiraganaPage/GameOverScreen';
+import Nezuko from "../components/HiraganaPage/Nezuko"
 import NezukoHappy from '../assets/img/nezukoHappy.png';
 import NezukoSad from '../assets/img/nezukoApprehensive.png';
-import HitMessage from '../components/HitMessage';
+import HitMessage from '../components/HiraganaPage/HitMessage';
 import { useTimer } from '../hooks/useTimer';
 
 
@@ -43,14 +43,14 @@ const currentMusic = elapsedTime >= MAX_TIME ? gameOverMusic: score === Object.k
 
 ///
 
-useEffect(() => { //Esse é pra musica startar ao clique só
-  if (musicAllowed) return
+// useEffect(() => { //Esse é pra musica startar ao clique só
+//   if (musicAllowed) return
 
-  const handleClick = () => setMusicAllowed(true);
-  document.addEventListener("click", handleClick, { once: true });
+//   const handleClick = () => setMusicAllowed(true);
+//   document.addEventListener("click", handleClick, { once: true });
 
-  return () => document.removeEventListener("click", handleClick);
-}, [musicAllowed]);
+//   return () => document.removeEventListener("click", handleClick);
+// }, [musicAllowed]);
 useBackgroundMusic(currentMusic, musicAllowed);
 
 useEffect(() => { //Parar o timer
@@ -62,7 +62,7 @@ useEffect(() => { //Parar o timer
 
 
     return (
-      <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
+      <div className="hiraganaPage container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
         {score === Object.keys(hiraganaState).length || elapsedTime >= MAX_TIME ? null : (<HitMessage score={score} />)}
         
@@ -82,6 +82,7 @@ useEffect(() => { //Parar o timer
               onChoiceClick={(choose) =>{
               if (!timerStarted) start();
 
+              if (!musicAllowed) setMusicAllowed(true);
               selectChoice(choose, hiraganaState, setHiraganaState, setScore, setNezuko, NezukoHappy, NezukoSad)
               }}
             />

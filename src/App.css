@@ -12,16 +12,6 @@ html, body {
     overflow-x: hidden;
 }
 
-body{
-    /* background-image: url(background.png);
-    background-size: cover;
-    background-position: bottom;
-    background-repeat: no-repeat;
-    background-color: #e3e1d0; */
-    position: relative;
-    padding-top: 2% !important;
-}
-
 .row{
   margin: 0 !important;
   padding: 0 !important;

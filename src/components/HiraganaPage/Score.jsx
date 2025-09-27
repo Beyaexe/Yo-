@@ -1,4 +1,4 @@
-import "./css/Score.css";
+import "@/components/css/HiraganaPageCss/Score.css";
 
 const Score = ({score}) => {
 

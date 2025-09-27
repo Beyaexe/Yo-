@@ -1,6 +1,6 @@
-import "../components/css/finalScreen.css"
+import "@/components/css/HiraganaPageCss/finalScreen.css"
 import Nezuko from "./Nezuko";
-import NezukoWin from "../assets/img/nezukoWin.png";
+import NezukoWin from "@/assets/img/nezukoWin.png";
 import Score from "./Score";
 
 function WinScreen ({ onRestart, score, recordTime}){

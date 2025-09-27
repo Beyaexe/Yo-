@@ -1,4 +1,4 @@
-import "./css/Hiragana.css";
+import "@/components/css/HiraganaPageCss/Hiragana.css";
 
 const Hiragana = ({ hiraganaState }) => {
     const current = Object.keys(hiraganaState).find(k => hiraganaState[k].selected); // Foi feito dessa maneira só pra reanimar todo hiragana novo que chegar na view. Uso ali junto do "key", igual do Choices.jsx

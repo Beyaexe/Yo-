@@ -1,7 +1,7 @@
-import "../components/css/finalScreen.css"
-import Nezuko from "./Nezuko";
-import NezukoGameOver from "../assets/img/nezukoCry.png";
-import Score from "./Score";
+import "@/components/css/HiraganaPageCss/finalScreen.css"
+import Nezuko from "../HiraganaPage/Nezuko"
+import NezukoGameOver from "../../assets/img/nezukoCry.png"; 
+import Score from "../HiraganaPage/Score";
 
 
 function GameOverScreen ({ onRestart, score }){

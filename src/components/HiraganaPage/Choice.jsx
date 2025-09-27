@@ -1,5 +1,4 @@
-import "./css/Choice.css";
-
+import "@/components/css/HiraganaPageCss/Choice.css"
 
 const Choice = ({ text, onClick }) => {
   

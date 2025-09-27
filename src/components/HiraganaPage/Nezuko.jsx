@@ -1,4 +1,6 @@
-import "../components/css/Nezuko.css"
+import "@/components/css/HiraganaPageCss/Nezuko.css";
+
+
 
 const Nezuko = ({ nezuko, className }) => {
   return (

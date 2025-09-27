@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Choice from './Choice';
-import { sortChoices } from '../gameHiragana';
+import { sortChoices } from '../../gameHiragana';
 
 const Choices = ({ hiraganaState, onChoiceClick }) => {
   const [currentChoices, setCurrentChoices] = useState(sortChoices(hiraganaState));

@@ -1,7 +1,7 @@
-import sun from "../assets/img/sun.png";
-import cloud from "../assets/img/cloud.png";
-import cloud2 from "../assets/img/cloud2.png";
-import "./css/BackgroundElements.css"
+import sun from "@/assets/img/sun.png";
+import cloud from "@/assets/img/cloud.png";
+import cloud2 from "@/assets/img/cloud2.png";
+import "@/components/css/HiraganaPageCss/BackgroundElements.css"
 
 const BackgroundElements = () => {
   return (
@@ -27,7 +27,7 @@ const BackgroundElements = () => {
       <div
         id="cloud2"
         data-aos="fade-right"
-        data-aos-offset="500"
+        data-aos-offset="200"
         data-aos-duration="500"
       >
         <img src={cloud2} alt="cloud background" />
