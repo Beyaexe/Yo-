@@ -5,9 +5,14 @@
   font-weight: normal;
   font-style: normal;
 }
-
+@font-face {
+  font-family: 'Tazugane';
+  src: url('@/assets/font/Tazugane.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
 .homePage{
-  background-image: url(@/assets/img/backgroundHome.png);
+  background-image: url(@/assets/img/backgroundHome.webp);
   background-size: cover;
   background-position: bottom;
   background-repeat: no-repeat;
@@ -34,17 +39,28 @@
   width: 100vw; 
 }
 
-.hover-scale {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.hover-scale:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
 .disabled-link {
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.3;
   cursor: not-allowed;
 }
 
+.custom-button{
+  width: 70%;
+  border: none !important;
+}
+
+.arrowBack{
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  width: 10%;
+}
+
+.subTitle{
+  position: absolute;
+  color: white;
+  bottom: 25%;
+  font-size: 1.07em;
+  font-family: Tazugane;
+}

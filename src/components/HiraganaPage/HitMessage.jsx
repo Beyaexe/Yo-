@@ -10,7 +10,8 @@ function HitMessage({ score }) {
     23: "Metade?! Gambateee!! 🤩",
     30: "Faltam 16! 🥶",
     36: "Estou contando com você! 😭",
-    40: "6 😭😭😭😭"
+    40: "6 😭😭😭😭",
+    46: "Em direção ao topo! 👺"
   };
 
   useEffect(() => {

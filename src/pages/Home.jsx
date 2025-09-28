@@ -1,38 +1,97 @@
-import { Link } from "react-router-dom";
 import "@/components/css/HomePageCss/Home.css"
 import HomeCloud from "../components/HomePage/HomeCloud";
+import CustomButton from "../components/HomePage/CustomButton";
+import LinkComponent from "../components/HomePage/LinkComponent";
+import ArrowBack from "../components/HomePage/ArrowBack"
 
-
-export default function Home() {
-  const isDisabled = true;
+export default function Home({ selectedNivel, setSelectedNivel }) {
+    const hiraganaOptions = [
+      { text: "Hiragana", to: "/hiragana" },
+      { text: "Tenten e Maru", to: "/hiragana" },
+      { text: "Hiragana, Tenten e Maru", to: "/hiragana" }
+    ];
+    const katakanaOptions = [
+      { text: "Katakana", to: "/hiragana" },
+      { text: "Tenten e Maru", to: "/hiragana" },
+      { text: "Katakana, Tenten e Maru", to: "/hiragana" }
+    ];
   return (
     <>
-    <div className="homePage d-flex flex-column align-items-center justify-content-center vh-100 text-center">
-      <HomeCloud/>
-      <h1 className="mb-5 fw-bold">Bem-vindo(a) ao <span>Yo!</span></h1>
-      <nav className="d-flex flex-column gap-3 w-100 px-5" style={{ maxWidth: "400px" }}>
-        <Link 
-          to="/hiragana" 
-          className="w-100 py-3 rounded-4 shadow-sm text-decoration-none text-dark fw-semibold bg-white hover-scale"
-        >
-          Hiragana
-        </Link>
-        <Link 
-          to="/katakana" 
-          className="w-100 py-3 rounded-4 shadow-sm text-decoration-none text-dark fw-semibold bg-white hover-scale"
-        >
-          Katakana
-        </Link>
-        <Link 
-          to="/kanji" 
-          className={`w-100 py-3 rounded-4 shadow-sm text-decoration-none fw-semibold ${isDisabled ? "bg-secondary text-light disabled-link" : "bg-white text-dark hover-scale"}`}
-          onClick={e => isDisabled && e.preventDefault()}
-        >
-          Kanji
-        </Link>
+      <div className="homePage d-flex flex-column align-items-center justify-content-center vh-100 text-center gap-2">
+        <HomeCloud />
 
-      </nav>
-    </div>
+        {selectedNivel === 'home' ? ( //Home Jogar
+          <CustomButton
+            text="Jogar!"
+            onClick={() => setSelectedNivel('options')}
+            dataaos="flip-left"
+            dataaosduration="700"
+            dataaosdelay="400"
+          />
+        ) : selectedNivel === 'options' ? ( 
+          //Opções
+          <>
+            <CustomButton
+              text="Hiragana"
+              onClick={() => setSelectedNivel('hiragana')}
+              dataaos="flip-left"
+              dataaosduration="700"
+              dataaosdelay="400"
+            />
+            <CustomButton
+              text="Katakana"
+              onClick={() => setSelectedNivel('katakana')}
+              dataaos="flip-left"
+              dataaosduration="800"
+              dataaosdelay="600"
+            />
+            <CustomButton
+              text="Kanji"
+              onClick={() => null}
+              dataaos="flip-left"
+              dataaosduration="900"
+              dataaosdelay="800"
+              disabled
+            />
+          </>
+        
+          //Sub Opções
+        ) : selectedNivel === 'hiragana' ? (
+          <>        
+          <ArrowBack onClick={() => setSelectedNivel('options')}/>
+          {hiraganaOptions.map((opt, i) => (
+            <LinkComponent
+              key={i}
+              to={opt.to}
+              text={opt.text}
+              dataaos="flip-left"
+              dataaosduration="700"
+              dataaosdelay="400"
+            />
+          ))}
+          <p className="subTitle" data-aos="fade-left" data-aos-duration="400">Qual você vai encarar?</p>
+          </>  
+          ) : selectedNivel === 'katakana' ? (
+          <>        
+          <ArrowBack onClick={() => setSelectedNivel('options')}/>
+          {katakanaOptions.map((opt, i) => (
+            <LinkComponent
+              key={i}
+              to={opt.to}
+              text={opt.text}
+              dataaos="flip-left"
+              dataaosduration="700"
+              dataaosdelay="400"
+            />
+          ))}
+          <p className="subTitle" data-aos="fade-left" data-aos-duration="400">Qual você vai encarar?</p>
+          </>  
+         ) : selectedNivel === 'kanji' ? (  
+          <>  
+          </>
+        ) : null}
+      </div>
     </>
   );
 }
+

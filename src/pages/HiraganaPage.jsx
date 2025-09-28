@@ -14,8 +14,8 @@ import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
 import WinScreen from '../components/HiraganaPage/WinScreen';
 import GameOverScreen from '../components/HiraganaPage/GameOverScreen';
 import Nezuko from "../components/HiraganaPage/Nezuko"
-import NezukoHappy from '../assets/img/nezukoHappy.png';
-import NezukoSad from '../assets/img/nezukoApprehensive.png';
+import NezukoHappy from '../assets/img/nezukoHappy.webp';
+import NezukoSad from '../assets/img/nezukoApprehensive.webp';
 import HitMessage from '../components/HiraganaPage/HitMessage';
 import { useTimer } from '../hooks/useTimer';
 
@@ -40,17 +40,6 @@ const {
 
 const currentMusic = elapsedTime >= MAX_TIME ? gameOverMusic: score === Object.keys(hiraganaState).length ? winMusic: music;
 
-
-///
-
-// useEffect(() => { //Esse é pra musica startar ao clique só
-//   if (musicAllowed) return
-
-//   const handleClick = () => setMusicAllowed(true);
-//   document.addEventListener("click", handleClick, { once: true });
-
-//   return () => document.removeEventListener("click", handleClick);
-// }, [musicAllowed]);
 useBackgroundMusic(currentMusic, musicAllowed);
 
 useEffect(() => { //Parar o timer

@@ -1,6 +1,6 @@
 import "@/components/css/HiraganaPageCss/finalScreen.css"
 import Nezuko from "../HiraganaPage/Nezuko"
-import NezukoGameOver from "../../assets/img/nezukoCry.png"; 
+import NezukoGameOver from "../../assets/img/nezukoCry.webp"; 
 import Score from "../HiraganaPage/Score";
 
 

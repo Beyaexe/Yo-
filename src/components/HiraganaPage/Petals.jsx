@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import petal1 from "@/assets/img/petal.png";
-import petal2 from "@//assets/img/petal2.png";
-import petal3 from "@/assets/img/petal3.png";
+import petal1 from "@/assets/img/petal.webp";
+import petal2 from "@//assets/img/petal2.webp";
+import petal3 from "@/assets/img/petal3.webp";
 import "@/components/css/HiraganaPageCss/Petals.css";
 
 const images = [petal1, petal2, petal3];

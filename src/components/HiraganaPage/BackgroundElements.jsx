@@ -1,6 +1,6 @@
-import sun from "@/assets/img/sun.png";
-import cloud from "@/assets/img/cloud.png";
-import cloud2 from "@/assets/img/cloud2.png";
+import sun from "@/assets/img/sun.webp";
+import cloud from "@/assets/img/cloud.webp";
+import cloud2 from "@/assets/img/cloud2.webp";
 import "@/components/css/HiraganaPageCss/BackgroundElements.css"
 
 const BackgroundElements = () => {

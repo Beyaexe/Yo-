@@ -1,12 +1,12 @@
-import homeCloud from "@/assets/img/homeCloud.png";
-import homeCloud2 from "@/assets/img/homeCloud2.png";
+import homeCloud from "@/assets/img/homeCloud.webp";
+import homeCloud2 from "@/assets/img/homeCloud2.webp";
 import { useEffect } from "react";
 import AOS from "aos";
 
 const HomeCloud = () => {
 
  useEffect(() => {
-    AOS.refresh(); // força o AOS a recalcular elementos recém-renderizados
+    AOS.refresh();
   }, []);
 
   return (
@@ -14,14 +14,15 @@ const HomeCloud = () => {
     <div
       className="homeCloud"
       data-aos="fade-down-left"
-      data-aos-duration="1500"
+      data-aos-duration="1000"
     >
       <img src={homeCloud}  alt="cloud" />
     </div>
     <div
       className="homeCloud2"
       data-aos="fade-up-right"
-      data-aos-duration="1500"
+      data-aos-duration="1000"
+      data-aos-anchor-placement="top-bottom"
     >
       <img src={homeCloud2}  alt="cloud" />
     </div>
