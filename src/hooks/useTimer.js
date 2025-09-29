@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export function useTimer(maxTime = 60000) {
+export function useTimer(maxTime) {
   const [startTime, setStartTime] = useState(null);
   const [elapsedTime, setElapsedTime] = useState(0);
   const [timerStarted, setTimerStarted] = useState(false);

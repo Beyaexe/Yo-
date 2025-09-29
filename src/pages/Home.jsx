@@ -6,28 +6,29 @@ import ArrowBack from "../components/HomePage/ArrowBack"
 
 export default function Home({ selectedNivel, setSelectedNivel }) {
     const hiraganaOptions = [
-      { text: "Hiragana", to: "/hiragana" },
-      { text: "Tenten e Maru", to: "/hiragana" },
-      { text: "Hiragana, Tenten e Maru", to: "/hiragana" }
+      { text: "Hiragana", to: "/hiragana", data: "hiragana", time: 60000/*60 sec em MS*/ },
+      { text: "Tenten e Maru", to: "/hiragana", data: "dakuten", time: 35000},
+      { text: "Yõon", to: "/hiragana", data: "yoon", time: 45000},
     ];
     const katakanaOptions = [
-      { text: "Katakana", to: "/hiragana" },
-      { text: "Tenten e Maru", to: "/hiragana" },
-      { text: "Katakana, Tenten e Maru", to: "/hiragana" }
+      { text: "Katakana", to: "/katakana" },
+      { text: "Tenten e Maru", to: "/katakana" },
+      { text: "Yõon", to: "/katakana" }
     ];
   return (
     <>
       <div className="homePage d-flex flex-column align-items-center justify-content-center vh-100 text-center gap-2">
         <HomeCloud />
 
-        {selectedNivel === 'home' ? ( //Home Jogar
+        {selectedNivel === 'home' ? ( //Home Jogar  
           <CustomButton
             text="Jogar!"
             onClick={() => setSelectedNivel('options')}
             dataaos="flip-left"
             dataaosduration="700"
             dataaosdelay="400"
-          />
+            home
+          />   
         ) : selectedNivel === 'options' ? ( 
           //Opções
           <>
@@ -64,6 +65,8 @@ export default function Home({ selectedNivel, setSelectedNivel }) {
               key={i}
               to={opt.to}
               text={opt.text}
+              data={opt.data}
+              time={opt.time}
               dataaos="flip-left"
               dataaosduration="700"
               dataaosdelay="400"

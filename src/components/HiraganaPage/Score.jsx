@@ -1,9 +1,9 @@
 import "@/components/css/HiraganaPageCss/Score.css";
 
-const Score = ({score}) => {
+const Score = ({score, scoreLength}) => {
 
     return(
-        <div id="score">{score}/46</div>
+        <div id="score">{score}/{scoreLength}</div>
     )
 }
 

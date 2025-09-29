@@ -59,6 +59,97 @@ export const hiragana = {
   "ん": { checked: false, pronunciation: "N", selected: false }
 };
 
+export const hiraganaDakuten = {
+  // Dakuten (tenten)
+  "が": { checked: false, pronunciation: "Ga", selected: false },
+  "ぎ": { checked: false, pronunciation: "Gi", selected: false },
+  "ぐ": { checked: false, pronunciation: "Gu", selected: false },
+  "げ": { checked: false, pronunciation: "Ge", selected: false },
+  "ご": { checked: false, pronunciation: "Go", selected: false },
+
+  "ざ": { checked: false, pronunciation: "Za", selected: false },
+  "じ": { checked: false, pronunciation: "Ji", selected: false },
+  "ず": { checked: false, pronunciation: "Zu", selected: false },
+  "ぜ": { checked: false, pronunciation: "Ze", selected: false },
+  "ぞ": { checked: false, pronunciation: "Zo", selected: false },
+
+  "だ": { checked: false, pronunciation: "Da", selected: false },
+  "ぢ": { checked: false, pronunciation: "Ji", selected: false },
+  "づ": { checked: false, pronunciation: "Zu", selected: false },
+  "で": { checked: false, pronunciation: "De", selected: false },
+  "ど": { checked: false, pronunciation: "Do", selected: false },
+
+  "ば": { checked: false, pronunciation: "Ba", selected: false },
+  "び": { checked: false, pronunciation: "Bi", selected: false },
+  "ぶ": { checked: false, pronunciation: "Bu", selected: false },
+  "べ": { checked: false, pronunciation: "Be", selected: false },
+  "ぼ": { checked: false, pronunciation: "Bo", selected: false },
+
+  // Handakuten (maru)
+  "ぱ": { checked: false, pronunciation: "Pa", selected: false },
+  "ぴ": { checked: false, pronunciation: "Pi", selected: false },
+  "ぷ": { checked: false, pronunciation: "Pu", selected: false },
+  "ぺ": { checked: false, pronunciation: "Pe", selected: false },
+  "ぽ": { checked: false, pronunciation: "Po", selected: false }
+};
+
+
+export const hiraganaYoon = {
+  // K-row + Yōon
+  "きゃ": { checked: false, pronunciation: "Kya", selected: false },
+  "きゅ": { checked: false, pronunciation: "Kyu", selected: false },
+  "きょ": { checked: false, pronunciation: "Kyo", selected: false },
+
+  // S-row + Yōon
+  "しゃ": { checked: false, pronunciation: "Sha", selected: false },
+  "しゅ": { checked: false, pronunciation: "Shu", selected: false },
+  "しょ": { checked: false, pronunciation: "Sho", selected: false },
+
+  // T-row + Yōon
+  "ちゃ": { checked: false, pronunciation: "Cha", selected: false },
+  "ちゅ": { checked: false, pronunciation: "Chu", selected: false },
+  "ちょ": { checked: false, pronunciation: "Cho", selected: false },
+
+  // N-row + Yōon
+  "にゃ": { checked: false, pronunciation: "Nya", selected: false },
+  "にゅ": { checked: false, pronunciation: "Nyu", selected: false },
+  "にょ": { checked: false, pronunciation: "Nyo", selected: false },
+
+  // H-row + Yōon
+  "ひゃ": { checked: false, pronunciation: "Hya", selected: false },
+  "ひゅ": { checked: false, pronunciation: "Hyu", selected: false },
+  "ひょ": { checked: false, pronunciation: "Hyo", selected: false },
+
+  // M-row + Yōon
+  "みゃ": { checked: false, pronunciation: "Mya", selected: false },
+  "みゅ": { checked: false, pronunciation: "Myu", selected: false },
+  "みょ": { checked: false, pronunciation: "Myo", selected: false },
+
+  // R-row + Yōon
+  "りゃ": { checked: false, pronunciation: "Rya", selected: false },
+  "りゅ": { checked: false, pronunciation: "Ryu", selected: false },
+  "りょ": { checked: false, pronunciation: "Ryo", selected: false },
+
+  // G-row + Yōon (com Dakuten)
+  "ぎゃ": { checked: false, pronunciation: "Gya", selected: false },
+  "ぎゅ": { checked: false, pronunciation: "Gyu", selected: false },
+  "ぎょ": { checked: false, pronunciation: "Gyo", selected: false },
+
+  // J-row + Yōon (com Dakuten)
+  "じゃ": { checked: false, pronunciation: "Ja", selected: false },
+  "じゅ": { checked: false, pronunciation: "Ju", selected: false },
+  "じょ": { checked: false, pronunciation: "Jo", selected: false },
+
+  // B-row + Yōon (com Dakuten)
+  "びゃ": { checked: false, pronunciation: "Bya", selected: false },
+  "びゅ": { checked: false, pronunciation: "Byu", selected: false },
+  "びょ": { checked: false, pronunciation: "Byo", selected: false },
+
+  // P-row + Yōon (com Handakuten)
+  "ぴゃ": { checked: false, pronunciation: "Pya", selected: false },
+  "ぴゅ": { checked: false, pronunciation: "Pyu", selected: false },
+  "ぴょ": { checked: false, pronunciation: "Pyo", selected: false },
+};
 
 
 export function sortHiragana(hiraganaObj) {
@@ -113,9 +204,11 @@ export function selectChoice(
   setNezuko,
   NezukoHappy,
   NezukoSad,
+  levelData
 ) {
   const [currentKey, currentValue] = Object.entries(hiraganaState).find(([k, v]) => v.selected);
 
+  if (!currentKey) return;
   const acertou = choose === currentValue.pronunciation;
 
   if (acertou) {
@@ -136,7 +229,7 @@ export function selectChoice(
     setNezuko(NezukoHappy);
   } else {
     playSound(sounds.fail);
-    resetGame(setScore, setHiraganaState);
+    resetGame(setScore, setHiraganaState, levelData);
     setNezuko(NezukoSad);
   }
 }
@@ -144,12 +237,18 @@ export function selectChoice(
 
 
 
-export function resetGame(setScore, setHiraganaState){
+export function resetGame(setScore, setHiraganaState, level){
 
   setScore(0)
 
+  const currentSet = {
+    hiragana,
+    dakuten: hiraganaDakuten,
+    yoon: hiraganaYoon
+  }[level];
+
   const resetedHiragana = Object.fromEntries(
-    Object.entries(hiragana).map(([k, v]) => [
+    Object.entries(currentSet).map(([k, v]) => [
       k,
       {
         ...v,
@@ -159,9 +258,7 @@ export function resetGame(setScore, setHiraganaState){
     ])
   )
 
-  const newHiragana = sortHiragana(resetedHiragana)
-
-  setHiraganaState(newHiragana)
+  setHiraganaState(sortHiragana(resetedHiragana));
 }
 
 
