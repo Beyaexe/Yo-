@@ -28,7 +28,6 @@ export default function Petals() {
         if (prev.length >= 20) return prev;
 
         const id = randomId();
-        console.log("Nova pétala criada:", id);
         const image = images[Math.floor(Math.random() * images.length)];
         const left = Math.random() * 100; // vw
         const size = Math.random() * 4 + 4;

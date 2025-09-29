@@ -1,0 +1,29 @@
+@font-face {
+    font-family: 'Noto Serif'; src: url('../assets/font/Noto\ Serif.ttf')
+}
+
+
+.choiceKatakana {
+    cursor: pointer;
+    background-color: #b63920;
+    color: white;
+    font-size: 1.7em;
+    text-align: center;
+    width: 100%;
+    touch-action: manipulation; 
+    box-shadow: 8px 8px 5px rgb(46, 60, 65);
+    font-family: Noto Serif;
+    border-radius: 0 !important;
+    font-weight: normal !important;
+}
+
+
+.col-6.col-md-3 {
+  pointer-events: none; /* coluna ignora cliques */
+}
+
+.col-6.col-md-3 .choice {
+  pointer-events: auto; /* apenas o botão reage */
+}
+
+

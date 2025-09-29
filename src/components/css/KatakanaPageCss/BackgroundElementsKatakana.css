@@ -49,6 +49,7 @@
   width: 55vw;
   border-radius: 50%;  
   transform: translate(-50%, -100%); 
+  opacity: 0.9;
 }
 
 

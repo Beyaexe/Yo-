@@ -1,6 +1,6 @@
 import "@/components/css/HiraganaPageCss/HiraganaPage.css"
 import { useEffect, useState } from "react";
-import Petals from "../components/HiraganaPage/Petals"
+import Petals from "@/components/Petals"
 import BackgroundElements from "../components/HiraganaPage/BackgroundElements";
 import Hiragana from "../components/HiraganaPage/Hiragana";
 import Choices from "../components/HiraganaPage/Choices";

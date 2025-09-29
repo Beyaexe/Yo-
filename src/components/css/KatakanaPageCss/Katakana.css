@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Tazugane';
+  src: url('@/assets/font/TazuganeGothic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+#selectedKatakana {
+  font-size: 44vw;
+  font-family: Tazugane;
+  pointer-events: none;
+  line-height: 1em;
+  z-index: 1;
+  color: white;
+}

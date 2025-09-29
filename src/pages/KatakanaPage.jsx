@@ -1,11 +1,11 @@
 import "@/components/css/KatakanaPageCss/KatakanaPage.css"
 import { useEffect, useState } from "react";
-import Petals from "../components/HiraganaPage/Petals"
+import Petals from "@/components/Petals"
 import BackgroundElementsKatakana from "../components/KatakanaPage/BackgroundElementsKatakana";
 import Katakana from "../components/KatakanaPage/Katakana";
-import Choices from "../components/HiraganaPage/Choices";
-import Score from "../components/HiraganaPage/Score";
-import Timer from '../components/HiraganaPage/Timer';
+import Choices from "../components/KatakanaPage/ChoicesKatakana";
+import Score from "../components/KatakanaPage/ScoreKatakana";
+import Timer from '../components/KatakanaPage/TimerKatakana';
 import { katakana, katakanaDakuten, katakanaYoon, sortKatakana, selectChoice, resetGame } from "../gameKatakana";
 import music from "../sounds/music.mp3"
 import gameOverMusic from "../sounds/gameOverMusic.mp3"
@@ -16,7 +16,7 @@ import GameOverScreen from '../components/HiraganaPage/GameOverScreen';
 import Nezuko from "../components/HiraganaPage/Nezuko"
 import NezukoHappy from '../assets/img/nezukoHappy.webp';
 import NezukoSad from '../assets/img/nezukoApprehensive.webp';
-import HitMessage from '../components/HiraganaPage/HitMessage';
+import HitMessage from '../components/KatakanaPage/HitMessageKatakana';
 import { useTimer } from '../hooks/useTimer';
 import { useLocation } from "react-router-dom";
 
@@ -28,9 +28,6 @@ function KatakanaPage() {
 const location = useLocation();
 const levelData = location.state?.data || "katakana"; // default se não vier nada
 
-console.log("Location:", location);
-console.log("Location.state:", location.state);
-console.log("levelData:", levelData);
 
 const allSets = {
     katakana,

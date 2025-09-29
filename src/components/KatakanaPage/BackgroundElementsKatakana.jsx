@@ -13,7 +13,7 @@ const BackgroundElements = () => {
 
       <div
         id="birds"
-        data-aos="fade-left"
+        data-aos="fade-up"
         data-aos-offset="500"
         data-aos-duration="500"
       >
@@ -31,7 +31,7 @@ const BackgroundElements = () => {
 
       <div
         id="stick2"
-        data-aos="fade-left"
+        data-aos="fade-right"
         data-aos-offset="200"
         data-aos-anchor-placement="top-bottom"
       >
