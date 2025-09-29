@@ -65,6 +65,7 @@ useEffect(() => { //Parar o timer
     return (
       <div className="hiraganaPage container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
+        <Petals />
         <HitMessage score={score} level={levelData} />
         
         {score === Object.keys(hiraganaState).length ? (
@@ -73,7 +74,6 @@ useEffect(() => { //Parar o timer
           <GameOverScreen onRestart={() => {resetGame(setScore, setHiraganaState, levelData); reset() }} score={score} scoreLength={Object.keys(allSets[levelData]).length}/> // perdeu o game?         
         ) : (
           <>
-            <Petals />
             <Nezuko nezuko={nezuko} className="nezukoDefault"/>
             <Hiragana hiraganaState={hiraganaState} />
             <Score score={score} scoreLength={Object.keys(initialSet).length} />

@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import petal1 from "@/assets/img/petal.webp";
-import petal2 from "@//assets/img/petal2.webp";
+import petal2 from "@/assets/img/petal2.webp";
 import petal3 from "@/assets/img/petal3.webp";
 import "@/components/css/HiraganaPageCss/Petals.css";
 
@@ -28,6 +28,7 @@ export default function Petals() {
         if (prev.length >= 20) return prev;
 
         const id = randomId();
+        console.log("Nova pétala criada:", id);
         const image = images[Math.floor(Math.random() * images.length)];
         const left = Math.random() * 100; // vw
         const size = Math.random() * 4 + 4;

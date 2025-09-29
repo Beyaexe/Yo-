@@ -1,4 +1,4 @@
-import { sounds, playSound, getSoundForScore } from "./hooks/playSound";
+import { playSound, getSoundForScore } from "./hooks/playSound";
 
 export const hiragana = {
   "あ": { checked: false, pronunciation: "A", selected: false },

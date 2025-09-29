@@ -12,7 +12,7 @@ const Choices = ({ hiraganaState, onChoiceClick }) => {
   }, [hiraganaState]);
 
   return (
-    <div className="container-fluid d-flex flex-column align-items-center justify-content-center text-center">
+    <div className="container-fluid d-flex flex-column align-items-center justify-content-center text-center z-1">
       <div className="row w-100 justify-content-center g-4">
         {currentChoices.map((c, index) => (
           <Choice key={`${currentKey}-${index}-${c}`} text={c} onClick={onChoiceClick} />

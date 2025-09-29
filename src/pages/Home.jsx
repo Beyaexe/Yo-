@@ -99,6 +99,8 @@ export default function Home({ selectedNivel, setSelectedNivel }) {
             <LinkComponent
               key={i}
               to={opt.to}
+              data={opt.data}
+              time={opt.time}
               text={opt.text}
               dataaos="flip-left"
               dataaosduration="700"

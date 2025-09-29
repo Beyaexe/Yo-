@@ -48,7 +48,7 @@ function HitMessage({ score, level }) {
   if (!msg) return null;
 
   return (
-    <div key={msg} className="hit-message show">
+    <div key={msg} className="hit-message show z-1">
       {msg}
     </div>
   );

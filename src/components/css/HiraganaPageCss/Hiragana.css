@@ -9,4 +9,5 @@
   font-family: Tazugane;
   pointer-events: none;
   line-height: 1em;
+  z-index: 1;
 }
