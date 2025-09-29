@@ -65,7 +65,7 @@ useEffect(() => { //Parar o timer
     return (
       <div className="hiraganaPage container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElements />
-        {score === Object.keys(hiraganaState).length || elapsedTime >= MAX_TIME ? null : (<HitMessage score={score} />)}
+        <HitMessage score={score} level={levelData} />
         
         {score === Object.keys(hiraganaState).length ? (
           <WinScreen onRestart={() => {resetGame(setScore, setHiraganaState, levelData); reset()}} score={score} recordTime={formatTime(elapsedTime)} scoreLength={Object.keys(allSets[levelData]).length}/> // ganhou o game?

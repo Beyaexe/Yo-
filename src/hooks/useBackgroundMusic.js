@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export function useBackgroundMusic(src, enabled = true) {
+export function useBackgroundMusic(src, enabled = true, loop = false) {
   
   const audioRef = useRef(null);
 
@@ -13,7 +13,7 @@ export function useBackgroundMusic(src, enabled = true) {
     }
 
     const audio = new Audio(src);
-    audio.loop = false;
+    audio.loop = loop;
     audio.volume = 0.2;
     audio.play().catch(err => console.warn("Falha ao tocar música:", err));
 
@@ -23,7 +23,7 @@ export function useBackgroundMusic(src, enabled = true) {
       audio.pause();
       audio.currentTime = 0;
     };
-  }, [src, enabled]);
+  }, [src, enabled, loop]);
 
   const stopMusic = () => {
     if (audioRef.current) {

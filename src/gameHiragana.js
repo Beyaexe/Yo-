@@ -214,7 +214,7 @@ export function selectChoice(
   if (acertou) {
     setScore(prevScore => {
       const newScore = prevScore + 1;
-      playSound(getSoundForScore(newScore));
+      playSound(getSoundForScore(newScore, levelData));
       return newScore;
     });
 
@@ -228,7 +228,7 @@ export function selectChoice(
     setHiraganaState(sortHiragana(newState));
     setNezuko(NezukoHappy);
   } else {
-    playSound(sounds.fail);
+    playSound(getSoundForScore(0, levelData));
     resetGame(setScore, setHiraganaState, levelData);
     setNezuko(NezukoSad);
   }

@@ -1,0 +1,17 @@
+.hiraganaPage{
+    background-image: url(@/assets/img/backgroundHiragana.webp);
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    /* background-color: #e3e1d0;  */
+    position: relative;
+    padding-top: 2% !important;
+}
+
+.bottom-bar{
+    background-color: #3b383f !important;
+    /* display: none; */
+}
+.bottom-bar a{
+    color: white !important;
+}

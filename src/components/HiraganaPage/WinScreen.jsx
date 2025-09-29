@@ -4,7 +4,6 @@ import NezukoWin from "@/assets/img/nezukoWin.webp";
 import Score from "./Score";
 
 function WinScreen ({ onRestart, score, recordTime, scoreLength}){
-    console.log(recordTime)
     return(
     <div className="container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <Nezuko nezuko={NezukoWin} className="nezukoWin"/>

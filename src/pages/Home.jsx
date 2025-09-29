@@ -3,17 +3,35 @@ import HomeCloud from "../components/HomePage/HomeCloud";
 import CustomButton from "../components/HomePage/CustomButton";
 import LinkComponent from "../components/HomePage/LinkComponent";
 import ArrowBack from "../components/HomePage/ArrowBack"
+import {playSound} from "@/hooks/playSound.js"
+import homeTaiko from "@/sounds/homeTaiko.mp3"
+import homeBackground from "@/sounds/homeBackground.mp3"
+import { useBackgroundMusic } from "../hooks/useBackgroundMusic";
+import { useEffect, useState } from "react";
 
 export default function Home({ selectedNivel, setSelectedNivel }) {
+
+    const [musicAllowed, setMusicAllowed] = useState(false);
+    useBackgroundMusic(homeBackground, musicAllowed, true);
+
+    useEffect(() => { 
+    if (selectedNivel !== 'home') {
+      setMusicAllowed(true);
+    } else {
+      setMusicAllowed(false); // pausa a música em qualquer outro nível
+    }
+  }, [selectedNivel]);
+
+
     const hiraganaOptions = [
       { text: "Hiragana", to: "/hiragana", data: "hiragana", time: 60000/*60 sec em MS*/ },
-      { text: "Tenten e Maru", to: "/hiragana", data: "dakuten", time: 35000},
-      { text: "Yõon", to: "/hiragana", data: "yoon", time: 45000},
+      { text: "Tenten e Maru", to: "/hiragana", data: "dakuten", time: 35000 },
+      { text: "Yõon", to: "/hiragana", data: "yoon", time: 45000 },
     ];
     const katakanaOptions = [
-      { text: "Katakana", to: "/katakana" },
-      { text: "Tenten e Maru", to: "/katakana" },
-      { text: "Yõon", to: "/katakana" }
+      { text: "Katakana", to: "/katakana", data: "katakana", time: 60000 },
+      { text: "Tenten e Maru", to: "/katakana", data: "dakuten", time: 35000 },
+      { text: "Yõon", to: "/katakana", data: "yoon", time: 45000 }
     ];
   return (
     <>
@@ -23,7 +41,7 @@ export default function Home({ selectedNivel, setSelectedNivel }) {
         {selectedNivel === 'home' ? ( //Home Jogar  
           <CustomButton
             text="Jogar!"
-            onClick={() => setSelectedNivel('options')}
+            onClick={() => {setSelectedNivel('options'); playSound(homeTaiko)}}
             dataaos="flip-left"
             dataaosduration="700"
             dataaosdelay="400"

@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 import BottomBar from "./components/BottomBar"; 
 import Home from "./pages/Home";
 import HiraganaPage from "./pages/HiraganaPage";
+import KatakanaPage from "./pages/KatakanaPage"
 
 function App() {
 
@@ -30,6 +31,7 @@ function MainRoutes() {
       <Routes>
         <Route path="/" element={<Home selectedNivel={selectedNivel} setSelectedNivel={setSelectedNivel}/>} />
         <Route path="/hiragana" element={<HiraganaPage />} />
+        <Route path="/katakana" element={<KatakanaPage />} />
       </Routes>
       {location.pathname !== "/" && <BottomBar setSelectedNivel={setSelectedNivel}/>}
     </>
