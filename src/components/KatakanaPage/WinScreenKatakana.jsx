@@ -1,6 +1,6 @@
 import "@/components/css/KatakanaPageCss/finalScreenKatakana.css"
 import LittleHorn from "./LittleHorn";
-import LittleHornCry from "@/assets/img/LittleHornCry.webp"
+import LittleHornCry from "@/assets/img/littleHornCry.webp"
 import Score from "@/components/KatakanaPage/ScoreKatakana";
 
 function WinScreen ({ onRestart, score, recordTime, scoreLength}){
