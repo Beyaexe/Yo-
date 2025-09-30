@@ -53,7 +53,7 @@ const {
 const currentMusic = elapsedTime >= MAX_TIME ? gameOverMusic: score === Object.keys(hiraganaState).length ? winMusic: music;
 
 useBackgroundMusic(currentMusic, musicAllowed);
-
+/**/
 useEffect(() => { //Parar o timer
   if (score === Object.keys(hiraganaState).length || elapsedTime === MAX_TIME) {
     stop(); 
