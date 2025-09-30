@@ -15,7 +15,7 @@
     top: 2%;
     left: -2%;
     width: 55%;
-    display: inline-block; /* garante que transform funcione bem */
+    display: inline-block; 
     transform: scaleX(-1);
     -webkit-transform: scaleX(-1);
     -moz-transform: scaleX(-1);

@@ -4,17 +4,25 @@ import stick from "@/assets/img/stick.webp";
 import moon from "@/assets/img/moon.webp"
 import "@/components/css/KatakanaPageCss/BackgroundElementsKatakana.css"
 
+
 const BackgroundElements = () => {
+
+
   return (
     <>
-      <div id="moon">
+      <div 
+        id="moon"
+        data-aos="fade-up"
+        data-aos-offset="500"
+        data-aos-duration="500"
+      >
         <img src={moon} alt="moon background" />
       </div>
 
       <div
         id="birds"
         data-aos="fade-up"
-        data-aos-offset="500"
+        data-aos-offset="200"
         data-aos-duration="500"
       >
         <img src={birds} alt="birds background" />
@@ -26,7 +34,7 @@ const BackgroundElements = () => {
         data-aos-offset="200"
         data-aos-anchor-placement="top-bottom"
       >
-        <img src={stick} alt="stick background" />
+        <img src={stick} alt="stick1 background" />
       </div>
 
       <div
@@ -35,7 +43,7 @@ const BackgroundElements = () => {
         data-aos-offset="200"
         data-aos-anchor-placement="top-bottom"
       >
-        <img src={stick} alt="stick background" />
+        <img src={stick} alt="stick2 background" />
       </div>
 
       <div
