@@ -13,6 +13,8 @@ export function useBackgroundMusic(src, enabled = true, loop = false) {
     }
 
     const audio = new Audio(src);
+    audio.preload = "auto";
+    audio.load();
     audio.loop = loop;
     audio.volume = 0.2;
     audio.play().catch(err => console.warn("Falha ao tocar música:", err));

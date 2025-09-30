@@ -14,13 +14,11 @@ export default function Home({ selectedNivel, setSelectedNivel }) {
     const [musicAllowed, setMusicAllowed] = useState(false);
     useBackgroundMusic(homeBackground, musicAllowed, true);
 
-    useEffect(() => { 
-    if (selectedNivel !== 'home') {
-      setMusicAllowed(true);
-    } else {
-      setMusicAllowed(false); // pausa a música em qualquer outro nível
-    }
-  }, [selectedNivel]);
+    useEffect(() => {
+      if (selectedNivel === "options") {
+        setMusicAllowed(true); //Gambiarra para tocar novamente a música ao voltar de uma sessão de jogo
+      }
+    }, [selectedNivel]);
 
 
     const hiraganaOptions = [
@@ -41,7 +39,7 @@ export default function Home({ selectedNivel, setSelectedNivel }) {
         {selectedNivel === 'home' ? ( //Home Jogar  
           <CustomButton
             text="Jogar!"
-            onClick={() => {setSelectedNivel('options'); playSound(homeTaiko)}}
+            onClick={() => {setSelectedNivel('options'); setMusicAllowed(true); playSound(homeTaiko)}}
             dataaos="flip-left"
             dataaosduration="700"
             dataaosdelay="400"

@@ -8,7 +8,7 @@ import Score from "../components/KatakanaPage/ScoreKatakana";
 import Timer from '../components/KatakanaPage/TimerKatakana';
 import { katakana, katakanaDakuten, katakanaYoon, sortKatakana, selectChoice, resetGame } from "../gameKatakana";
 import music from "../sounds/Jigokuraku.mp3"
-import gameOverMusic from "../sounds/gameOverMusic.mp3"
+import belzebinhoLaugh from "../sounds/belzebinhoLaugh.mp3"
 import winMusic from "../sounds/win.mp3"
 import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
 import WinScreenKatakana from '../components/KatakanaPage/WinScreenKatakana';
@@ -66,7 +66,7 @@ useEffect(() => {
       playSound(winMusic);
       setEndSoundPlayed(true);
     } else if (elapsedTime >= MAX_TIME) {
-      // playSound(gameOverMusic);
+      playSound(belzebinhoLaugh);
       setEndSoundPlayed(true);
     }
   }

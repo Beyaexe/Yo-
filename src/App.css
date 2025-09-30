@@ -35,6 +35,9 @@ html, body {
   font-weight: bolder;
 }
 
+img{
+  pointer-events: none;
+}
 
 @keyframes zoomFade {
   0% {
