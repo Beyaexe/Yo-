@@ -65,3 +65,9 @@
   font-size: 1.07em;
   font-family: Tazugane;
 }
+
+@media (max-width: 375px) {
+  .arrowBack{
+    top: 27%;
+  }
+}
