@@ -26,6 +26,15 @@ html, body {
   font-weight: bolder;
 }
 
+.timerKatakana{
+  font-size: 1.1em;
+  font-weight: bolder;
+}
+.timerKatakana span{
+  color: #b63920;
+  font-weight: bolder;
+}
+
 
 @keyframes zoomFade {
   0% {

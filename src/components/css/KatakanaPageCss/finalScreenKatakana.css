@@ -1,0 +1,25 @@
+.score, .finalScoreKatakana {
+  line-height: 1; /* ajusta a altura da linha */
+  vertical-align: middle; /* centraliza verticalmente em relação ao outro */
+}
+
+#scoreKatakana{
+  margin-top: 5%;
+  font-size: 1.1em;
+  font-weight: bolder;
+  color: #b63920;
+
+}
+
+.restartBtnKatakana{
+  cursor: pointer;
+  width: 80%;
+  background-color: #b63920;
+  color: white;
+  font-size: 1.12em;
+  touch-action: manipulation; 
+  border: none !important;
+  box-shadow: 8px 8px 5px rgb(46, 60, 65);
+  font-family: Noto Serif;
+  margin-top: 5%;
+}

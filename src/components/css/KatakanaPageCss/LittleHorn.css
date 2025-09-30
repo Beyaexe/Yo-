@@ -1,0 +1,19 @@
+.littleHornDefault{
+  position: absolute;
+  top: 39vh;
+  right: 2vw;
+  width: 23vw;
+}
+
+.littleHornWin{
+  width: 63%;
+  margin-bottom: 5%;
+  margin-left: 6%;
+  z-index: 0;
+}
+
+.littleHornGameOver{
+  width: 58%;
+  margin-bottom: 5%;
+  z-index: 1;
+}

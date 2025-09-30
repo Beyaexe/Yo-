@@ -186,9 +186,9 @@ export function selectChoice(
   katakanaState,
   setKatakanaState,
   setScore,
-  setNezuko,
-  NezukoHappy,
-  NezukoSad,
+  setlittleHorn,
+  littleHornDefault,
+  littleHornAnger,
   levelData
 ) {
   const [currentKey, currentValue] = Object.entries(katakanaState).find(([k, v]) => v.selected);
@@ -211,11 +211,11 @@ export function selectChoice(
       }
     };
     setKatakanaState(sortKatakana(newState));
-    setNezuko(NezukoHappy);
+    setlittleHorn(littleHornAnger);
   } else {
     playSound(getSoundForScore(0, levelData));
     resetGame(setScore, setKatakanaState, levelData);
-    setNezuko(NezukoSad);
+    setlittleHorn(littleHornDefault);
   }
 }
 

@@ -13,13 +13,8 @@
 #stick2{
     position: absolute;
     top: 2%;
-    left: -2%;
+    left: 0%;
     width: 55%;
-    display: inline-block; 
-    transform: scaleX(-1);
-    -webkit-transform: scaleX(-1);
-    -moz-transform: scaleX(-1);
-    -o-transform: scaleX(-1);
 }
 
 #tree{
@@ -34,11 +29,6 @@
     bottom: 4%;
     right: 0%;
     width: 46%;
-    display: inline-block; /* garante que transform funcione bem */
-    transform: scaleX(-1);
-    -webkit-transform: scaleX(-1);
-    -moz-transform: scaleX(-1);
-    -o-transform: scaleX(-1);
 }
 
 #moon {
@@ -56,3 +46,5 @@
 #moon img{
     width: 100%;
 }
+
+

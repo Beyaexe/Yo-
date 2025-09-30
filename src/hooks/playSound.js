@@ -12,7 +12,7 @@ const soundsBase= {
   '11-22': new Audio(sound3),
   '23': new Audio(sound4),
   '24-35': new Audio(sound5),
-  '36-45': new Audio(sound6),
+  '36-46': new Audio(sound6),
   'fail': new Audio(fail)
 };
 

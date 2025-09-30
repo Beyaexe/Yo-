@@ -7,18 +7,19 @@ import Choices from "../components/KatakanaPage/ChoicesKatakana";
 import Score from "../components/KatakanaPage/ScoreKatakana";
 import Timer from '../components/KatakanaPage/TimerKatakana';
 import { katakana, katakanaDakuten, katakanaYoon, sortKatakana, selectChoice, resetGame } from "../gameKatakana";
-import music from "../sounds/music.mp3"
+import music from "../sounds/Jigokuraku.mp3"
 import gameOverMusic from "../sounds/gameOverMusic.mp3"
 import winMusic from "../sounds/win.mp3"
 import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
-import WinScreen from '../components/HiraganaPage/WinScreen';
-import GameOverScreen from '../components/HiraganaPage/GameOverScreen';
-import Nezuko from "../components/HiraganaPage/Nezuko"
-import NezukoHappy from '../assets/img/nezukoHappy.webp';
-import NezukoSad from '../assets/img/nezukoApprehensive.webp';
+import WinScreenKatakana from '../components/KatakanaPage/WinScreenKatakana';
+import GameOverScreenKatakana from '@/components/KatakanaPage/GameOverScreenKatakana';
+import littleHornDefault from "@/assets/img/littleHorn.webp"
+import littleHornAnger from "@/assets/img/littleHornAnger.webp";
+import LittleHorn from "../components/KatakanaPage/LittleHorn";
 import HitMessage from '../components/KatakanaPage/HitMessageKatakana';
 import { useTimer } from '../hooks/useTimer';
 import { useLocation } from "react-router-dom";
+import { playSound } from "../hooks/playSound";
 
 
 
@@ -35,12 +36,11 @@ const allSets = {
     yoon: katakanaYoon
 };
 
-// const initialSet = allSets[levelData] || allSets.katakana;
 const initialSet = allSets[levelData] ?? allSets.katakana;
 
 const [katakanaState, setKatakanaState] = useState(sortKatakana(initialSet)); //Objeto do katakana
 const [score, setScore] = useState(0) //Score
-const [nezuko, setNezuko] = useState (NezukoHappy)
+const [littleHorn, setlittleHorn] = useState (littleHornDefault)
 const MAX_TIME = location.state?.time // Está definido em Home, cada nivel tem o seu tempo
 const [musicAllowed, setMusicAllowed] = useState(false);
 const {
@@ -53,9 +53,24 @@ const {
   timerStarted
 } = useTimer(MAX_TIME);
 
-const currentMusic = elapsedTime >= MAX_TIME ? gameOverMusic: score === Object.keys(katakanaState).length ? winMusic: music;
 
-useBackgroundMusic(currentMusic, musicAllowed);
+useBackgroundMusic(music, musicAllowed, true);
+
+const [endSoundPlayed, setEndSoundPlayed] = useState(false);
+
+useEffect(() => {
+  const total = Object.keys(katakanaState).length;
+
+  if (!endSoundPlayed) {
+    if (score === total) {
+      playSound(winMusic);
+      setEndSoundPlayed(true);
+    } else if (elapsedTime >= MAX_TIME) {
+      // playSound(gameOverMusic);
+      setEndSoundPlayed(true);
+    }
+  }
+}, [score, elapsedTime, katakanaState, endSoundPlayed, MAX_TIME]);
 
 useEffect(() => { //Parar o timer
   if (score === Object.keys(katakanaState).length || elapsedTime === MAX_TIME) {
@@ -69,15 +84,15 @@ useEffect(() => { //Parar o timer
       <div className="katakanaPage container-fluid h-100 d-flex flex-column align-items-center justify-content-center text-center">
         <BackgroundElementsKatakana />
         <HitMessage score={score} level={levelData} />
-        
+        <Petals />
+
         {score === Object.keys(katakanaState).length ? (
-          <WinScreen onRestart={() => {resetGame(setScore, setKatakanaState, levelData); reset()}} score={score} recordTime={formatTime(elapsedTime)} scoreLength={Object.keys(allSets[levelData]).length}/> // ganhou o game?
+          <WinScreenKatakana onRestart={() => {resetGame(setScore, setKatakanaState, levelData); reset(); setEndSoundPlayed(false) }} score={score} recordTime={formatTime(elapsedTime)} scoreLength={Object.keys(allSets[levelData]).length}/> // ganhou o game?
         ) : elapsedTime >= MAX_TIME ? (
-          <GameOverScreen onRestart={() => {resetGame(setScore, setKatakanaState, levelData); reset() }} score={score} scoreLength={Object.keys(allSets[levelData]).length}/> // perdeu o game?         
+          <GameOverScreenKatakana onRestart={() => {resetGame(setScore, setKatakanaState, levelData); reset(); setEndSoundPlayed(false) }} score={score} scoreLength={Object.keys(allSets[levelData]).length}/> // perdeu o game?         
         ) : (
           <>
-            <Petals />
-            <Nezuko nezuko={nezuko} className="nezukoDefault"/>
+            <LittleHorn littleHorn={littleHorn} className="littleHornDefault"/>
             <Katakana katakanaState={katakanaState} />
             <Score score={score} scoreLength={Object.keys(initialSet).length} />
             {timerStarted ? <Timer time={formatTime(remainingTime)} /> : null}
@@ -87,7 +102,7 @@ useEffect(() => { //Parar o timer
               if (!timerStarted) start();
 
               if (!musicAllowed) setMusicAllowed(true);
-              selectChoice(choose, katakanaState, setKatakanaState, setScore, setNezuko, NezukoHappy, NezukoSad, levelData)
+              selectChoice(choose, katakanaState, setKatakanaState, setScore, setlittleHorn, littleHornDefault, littleHornAnger, levelData)
               }}
             />
           </>

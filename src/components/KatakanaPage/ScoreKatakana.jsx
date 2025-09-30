@@ -3,7 +3,7 @@ import "@/components/css/KatakanaPageCss/ScoreKatakana.css";
 const Score = ({score, scoreLength}) => {
 
     return(
-        <div id="score">{score}/{scoreLength}</div>
+        <div id="scoreKatakana">{score}/{scoreLength}</div>
     )
 }
 
