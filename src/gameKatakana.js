@@ -141,9 +141,9 @@ export const katakanaYoon = {
 
 
 export function sortKatakana(katakanaObj) {
-  const [currentSelected] = Object.entries(katakanaObj).find(([k, v]) => v.selected) || [];
+  const [currentSelected] = Object.entries(katakanaObj).find(([, v]) => v.selected) || [];
 
-  const caracteres = Object.entries(katakanaObj).filter(([k, v]) => !v.checked);
+  const caracteres = Object.entries(katakanaObj).filter(([, v]) => !v.checked);
 
   const randomIndex = Math.floor(Math.random() * caracteres.length);
   const randomEntry = caracteres[randomIndex];
@@ -169,13 +169,13 @@ export function sortKatakana(katakanaObj) {
 
 export function sortChoices(katakanaObj) {
   const currentPronunciation = Object.entries(katakanaObj)
-    .find(([k, v]) => v.selected)[1].pronunciation;
+    .find(([, v]) => v.selected)[1].pronunciation;
 
   const others = Object.entries(katakanaObj)
-    .filter(([k, v]) => !v.selected)
+    .filter(([, v]) => !v.selected)
     .sort(() => Math.random() - 0.5)
     .slice(0, 3)
-    .map(([k, v]) => v.pronunciation);
+    .map(([, v]) => v.pronunciation);
 
   const choices = [currentPronunciation, ...others].sort(() => Math.random() - 0.5);
   return choices;
@@ -191,7 +191,7 @@ export function selectChoice(
   littleHornAnger,
   levelData
 ) {
-  const [currentKey, currentValue] = Object.entries(katakanaState).find(([k, v]) => v.selected);
+  const [currentKey, currentValue] = Object.entries(katakanaState).find(([, v]) => v.selected);
 
   if (!currentKey) return;
   const acertou = choose === currentValue.pronunciation;
@@ -199,7 +199,8 @@ export function selectChoice(
   if (acertou) {
     setScore(prevScore => {
       const newScore = prevScore + 1;
-      playSound(getSoundForScore(newScore, levelData));
+      // playSound(getSoundForScore(newScore, levelData));
+      playSound(getSoundForScore(newScore, levelData), { overlap: true });
       return newScore;
     });
 
@@ -213,7 +214,8 @@ export function selectChoice(
     setKatakanaState(sortKatakana(newState));
     setlittleHorn(littleHornAnger);
   } else {
-    playSound(getSoundForScore(0, levelData));
+    // playSound(getSoundForScore(0, levelData));
+    playSound(getSoundForScore(0, levelData), { overlap: true });
     resetGame(setScore, setKatakanaState, levelData);
     setlittleHorn(littleHornDefault);
   }

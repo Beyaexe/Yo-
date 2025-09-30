@@ -1,29 +1,43 @@
+
 import { useEffect, useRef } from "react";
 
 export function useBackgroundMusic(src, enabled = true, loop = false) {
-  
   const audioRef = useRef(null);
 
   useEffect(() => {
-    if (!enabled || !src) return; // só toca se habilitado
+    if (!enabled) return;
 
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+    if (!audioRef.current) {
+      const audio = new Audio();
+      audio.preload = "auto";
+      audio.volume = 0.2;
+      audioRef.current = audio;
     }
+  }, [enabled]);
 
-    const audio = new Audio(src);
-    audio.preload = "auto";
-    audio.load();
-    audio.loop = loop;
-    audio.volume = 0.2;
-    audio.play().catch(err => console.warn("Falha ao tocar música:", err));
+  // Quando src mudar, só atualizo a source na mesma instância e peço play
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !enabled || !src) return;
 
-    audioRef.current = audio;
-
-    return () => {
+    try {
       audio.pause();
       audio.currentTime = 0;
+    } catch { /* ignore */ }
+
+    audio.loop = loop;
+    audio.src = src;
+    audio.load();
+
+    audio.play().catch(err => {
+      console.warn("Falha ao tocar música:", err);
+    });
+
+    return () => {
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch { /* ignore */ }
     };
   }, [src, enabled, loop]);
 
@@ -36,4 +50,3 @@ export function useBackgroundMusic(src, enabled = true, loop = false) {
 
   return stopMusic;
 }
-

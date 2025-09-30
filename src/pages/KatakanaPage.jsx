@@ -19,7 +19,7 @@ import LittleHorn from "../components/KatakanaPage/LittleHorn";
 import HitMessage from '../components/KatakanaPage/HitMessageKatakana';
 import { useTimer } from '../hooks/useTimer';
 import { useLocation } from "react-router-dom";
-import { playSound } from "../hooks/playSound";
+import { playSound, preloadBuffers, sounds } from "../hooks/playSound";
 
 
 
@@ -63,14 +63,15 @@ useEffect(() => {
 
   if (!endSoundPlayed) {
     if (score === total) {
-      playSound(winMusic);
+      playSound(winMusic, { overlap: true }); // vitória
       setEndSoundPlayed(true);
     } else if (elapsedTime >= MAX_TIME) {
-      playSound(belzebinhoLaugh);
+      playSound(belzebinhoLaugh, { overlap: true }); // derrota
       setEndSoundPlayed(true);
     }
   }
 }, [score, elapsedTime, katakanaState, endSoundPlayed, MAX_TIME]);
+
 
 useEffect(() => { //Parar o timer
   if (score === Object.keys(katakanaState).length || elapsedTime === MAX_TIME) {
@@ -101,7 +102,16 @@ useEffect(() => { //Parar o timer
               onChoiceClick={(choose) =>{
               if (!timerStarted) start();
 
-              if (!musicAllowed) setMusicAllowed(true);
+              // if (!musicAllowed) setMusicAllowed(true);
+              if (!musicAllowed) {
+                 setMusicAllowed(true);
+                    preloadBuffers([
+                    belzebinhoLaugh,
+                    winMusic,
+                    // os ranges por nível, por exemplo:
+                    ...Object.values(sounds.base) // estes são strings de src
+                  ]);
+                }
               selectChoice(choose, katakanaState, setKatakanaState, setScore, setlittleHorn, littleHornDefault, littleHornAnger, levelData)
               }}
             />
