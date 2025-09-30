@@ -23,3 +23,10 @@
   font-family: Noto Serif;
   margin-top: 5%;
 }
+
+@media (max-width: 375px) {
+  .restartBtnKatakana{
+    font-size: 1.10em;
+    margin-top: 2%;
+  }
+}

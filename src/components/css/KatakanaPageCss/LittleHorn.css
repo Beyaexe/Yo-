@@ -17,3 +17,16 @@
   margin-bottom: 5%;
   z-index: 1;
 }
+
+
+@media (max-width: 375px) {
+  .littleHornDefault{
+    top: 30vh;
+  }
+
+  .littleHornGameOver{
+    width: 44%;
+    margin-bottom: 0%;
+  }
+
+}

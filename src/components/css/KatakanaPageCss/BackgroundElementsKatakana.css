@@ -47,4 +47,29 @@
     width: 100%;
 }
 
+/* Para telas até 375px */
+@media (max-width: 375px) {
+  #stick{
+    top: 10%;
+    width: 45%;  /* reduz espaço */
+  }
+
+  #stick2{
+    top: 2%;
+    width: 45%;  /* reduz espaço */
+  }
+
+  #birds{
+    top: 10%;
+    width: 70%;  /* reduz espaço */
+  }
+
+    #tree{
+        width: 40%;
+    }
+    #tree2{
+        width: 40%;
+    }
+
+}
 
