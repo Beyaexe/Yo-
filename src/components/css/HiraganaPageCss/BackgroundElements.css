@@ -6,20 +6,25 @@ img{
 
 #sun{
   position: absolute;
-  top: -6vw;
-  right: -15vw;
-  width: 40vw;
+  top: -6%;
+  right: -15%;
+  width: 40%;
 }
 
 #cloud{
   position: absolute;
-  top: 14vw;
-  right: -27vw;
-  width: 60vw;
+  top: 14%;
+  right: -27%;
+  width: 60%;
 }
 #cloud2{
   position: absolute;
-  top: 0vw;
-  left: 0vw;
-  width: 48vw;
+  top: 0%;
+  left: 0%;
+  width: 48%;
+}
+
+
+@media (min-width: 768px) {
+
 }

@@ -12,6 +12,28 @@ html, body {
     overflow-x: hidden;
 }
 
+  /*2. REGRA EXCLUSIVA PARA PC*/
+@media (min-width: 768px) {
+  html, body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Cor de fundo da "mesa" do PC onde o app vai ficar em cima */
+    background-color: #181818; 
+  }
+
+  #root {
+    width: 100%;
+    max-width: 430px; /* Trava no tamanho de um iPhone Pro Max / Mobile grande */
+    height: 100% !important;
+    position: relative;
+    overflow: hidden !important;
+    /* Sombra para destacar o app do fundo da tela do PC */
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.7);
+  }
+}
+
+
 .row{
   margin: 0 !important;
   padding: 0 !important;

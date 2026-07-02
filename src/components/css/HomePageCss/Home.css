@@ -29,15 +29,15 @@
 }
 .homePage .homeCloud{
   position: absolute;
-  top: -10vw;
-  right: -20vw;
-  width: 90vw; 
+  top: -10%;
+  right: -20%;
+  width: 90%; 
 }
 .homePage .homeCloud2{
   position: absolute;
-  bottom: -0vw;
-  right: -5vw;
-  width: 100vw; 
+  bottom: -0%;
+  right: -5%;
+  width: 100%; 
 }
 
 .disabled-link {
@@ -69,5 +69,24 @@
 @media (max-width: 375px) {
   .arrowBack{
     top: 27%;
+  }
+}
+
+
+@media (min-width: 768px) {
+ 
+  .page-container { 
+  width: 100%;
+  min-height: 100%;
+  position: relative !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  }
+
+  .homePage .homeCloud{
+  position: absolute;
+  top: -5%;
+  right: -10%;
+  width: 90%; 
   }
 }
