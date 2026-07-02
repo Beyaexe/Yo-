@@ -15,3 +15,14 @@
   font-weight: bold;
   color: #333;
 }
+
+
+@media (min-width: 768px) {
+  .bottom-bar { /* Ou o nome da classe/tag principal da sua barra */
+    max-width: 28% !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 auto !important; /* Força a centralização na tela do PC */
+  }
+}

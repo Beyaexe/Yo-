@@ -11,3 +11,12 @@
   line-height: 1em;
   z-index: 1;
 }
+
+
+@media (min-width: 768px) {
+#selectedHiragana {
+  font-size: 11rem;
+  position: absolute;
+  top: 30%;
+}
+}

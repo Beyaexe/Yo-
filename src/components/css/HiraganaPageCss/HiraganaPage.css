@@ -15,3 +15,16 @@
 .bottom-bar a{
     color: white !important;
 }
+
+
+@media (min-width: 768px) {
+ 
+  .hiraganaPage { 
+  width: 100%;
+  min-height: 100%;
+  position: relative !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  }
+
+}

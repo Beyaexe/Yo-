@@ -5,10 +5,19 @@
   font-style: normal;
 }
 #selectedKatakana {
-  font-size: 44vw;
+  font-size: 44%;
   font-family: Tazugane;
   pointer-events: none;
   line-height: 1em;
   z-index: 1;
   color: white;
+}
+
+
+@media (min-width: 768px) {
+#selectedKatakana {
+  font-size: 11rem;
+  position: absolute;
+  top: 30%;
+}
 }
