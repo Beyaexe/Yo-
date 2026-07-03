@@ -1,6 +1,18 @@
 #score{
+  margin-top: 5%;
+  font-size: 1.1em;
+  font-weight: bolder;
+  color: #f77c97;
+}
+
+
+
+
+@media (min-width: 768px) {
+#score{
   margin-top: 35%;
   font-size: 1.1em;
   font-weight: bolder;
   color: #f77c97;
+}
 }

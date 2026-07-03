@@ -4,7 +4,7 @@
 }
 
 #scoreKatakana{
-  margin-top: 25%;
+  margin-top: 5%;
   font-size: 1.1em;
   font-weight: bolder;
   color: #b63920;
@@ -29,4 +29,11 @@
     font-size: 1.10em;
     margin-top: 2%;
   }
+}
+
+
+@media (min-width: 768px) {
+#scoreKatakana {
+   margin-top: 27%;
+}
 }
