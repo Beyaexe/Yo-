@@ -18,11 +18,11 @@
 }
 
 
-.col-6.col-md-3 {
+.col-6 {
   pointer-events: none; /* coluna ignora cliques */
 }
 
-.col-6.col-md-3 .choice {
+.col-6 .choice {
   pointer-events: auto; /* apenas o botão reage */
 }
 
